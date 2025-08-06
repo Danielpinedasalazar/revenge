@@ -8,10 +8,10 @@ import java.util.Optional;
 
 public interface IBullyService {
 
-    List<BullyDTO> getBullies();          // Todos como DTO
+    List<BullyDTO> getBullies();
     Optional<Bully> getBullyById(Long id);
     Optional<Bully> getBullyByName(String name);
     Bully addBully(BullyDTO bullyDTO);
     void  deleteBully(Long id);
-    BullyDTO toDTO(Bully bully);          // Mapper público
+    BullyDTO toDTO(Bully bully);
 }

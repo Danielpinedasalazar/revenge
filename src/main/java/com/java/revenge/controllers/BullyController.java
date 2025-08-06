@@ -18,13 +18,11 @@ public class BullyController {
     @Autowired
     private IBullyService bullyService;
 
-    /* ----------- GET: todos (DTO) ---------------- */
     @GetMapping
     public List<BullyDTO> getAllBullies() {
         return bullyService.getBullies();
     }
 
-    /* ----------- GET: por ID --------------------- */
     @GetMapping("/{id}")
     public ResponseEntity<Bully> getBullyById(@PathVariable Long id) {
         return bullyService.getBullyById(id)
@@ -32,7 +30,6 @@ public class BullyController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    /* ----------- POST: crear --------------------- */
     @PostMapping
     public ResponseEntity<BullyDTO> createBully(@Valid @RequestBody BullyDTO dto) {
         Bully created = bullyService.addBully(dto);
@@ -41,7 +38,6 @@ public class BullyController {
                 .body(bullyService.toDTO(created));
     }
 
-    /* ----------- DELETE: eliminar ---------------- */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteBully(@PathVariable Long id) {
         bullyService.deleteBully(id);

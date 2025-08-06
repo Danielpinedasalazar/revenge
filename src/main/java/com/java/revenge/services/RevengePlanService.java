@@ -18,7 +18,6 @@ public class RevengePlanService implements IRevengePlanService {
     @Autowired private IRevengePlanDao planDao;
     @Autowired private IBullyDao       bullyDao;
 
-    /* ---------- Mapper ---------- */
     @Override
     public RevengePlanDTO toDTO(RevengePlan p) {
         return RevengePlanDTO.builder()
@@ -32,7 +31,6 @@ public class RevengePlanService implements IRevengePlanService {
                 .build();
     }
 
-    /* ---------- Lectura ---------- */
     @Override
     public List<RevengePlanDTO> getPlans() {
         return planDao.findAll().stream().map(this::toDTO).toList();
@@ -48,7 +46,6 @@ public class RevengePlanService implements IRevengePlanService {
         return planDao.findById(id).map(this::toDTO);
     }
 
-    /* ---------- Escritura -------- */
     @Override
     public RevengePlanDTO addPlan(RevengePlanDTO dto) {
 

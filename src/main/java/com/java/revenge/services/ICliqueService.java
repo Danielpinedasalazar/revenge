@@ -8,15 +8,10 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ICliqueService {
-    /* ---------- Lectura ---------- */
-    List<CliqueDTO>      getCliques();            // todas en formato plano
-    Optional<CliqueDTO>  getCliqueDTO(Long id);   // una en formato plano
-    Optional<Clique>     getClique(Long id);      // entidad (uso interno)
-
-    /* ---------- Escritura -------- */
+    List<CliqueDTO>      getCliques();
+    Optional<CliqueDTO>  getCliqueDTO(Long id);
+    Optional<Clique>     getClique(Long id);
     Clique addClique(CliqueDTO dto);
     void   deleteClique(Long id);
-
-    /* ---------- Mapper ----------- */
     CliqueDTO toDTO(Clique c);
 }

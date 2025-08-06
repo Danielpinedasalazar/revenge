@@ -21,7 +21,6 @@ public class BullyService implements IBullyService {
     @Autowired
     private ICliqueDao cliqueDao;
 
-    /* ========== MAPPERS ========== */
     @Override
     public BullyDTO toDTO(Bully b) {
         return BullyDTO.builder()
@@ -34,7 +33,6 @@ public class BullyService implements IBullyService {
                 .build();
     }
 
-    /* ========== OPERACIONES LECTURA ========== */
     @Override
     public List<BullyDTO> getBullies() {
         return bullyDao.findAll()
@@ -53,7 +51,6 @@ public class BullyService implements IBullyService {
         return bullyDao.findBullyByName(name);
     }
 
-    /* ========== OPERACIONES ESCRITURA ========== */
     @Override
     public Bully addBully(BullyDTO dto) {
 

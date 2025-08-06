@@ -16,7 +16,6 @@ public class CliqueService implements ICliqueService {
     @Autowired
     private ICliqueDao cliqueDao;
 
-    /* ---------- Mapper ---------- */
     @Override
     public CliqueDTO toDTO(Clique c) {
         return CliqueDTO.builder()
@@ -25,7 +24,6 @@ public class CliqueService implements ICliqueService {
                 .build();
     }
 
-    /* ---------- Lectura ---------- */
     @Override
     public List<CliqueDTO> getCliques() {
         return cliqueDao.findAll()
@@ -44,7 +42,6 @@ public class CliqueService implements ICliqueService {
         return cliqueDao.findById(id);
     }
 
-    /* ---------- Escritura -------- */
     @Override
     public Clique addClique(CliqueDTO dto) {
 

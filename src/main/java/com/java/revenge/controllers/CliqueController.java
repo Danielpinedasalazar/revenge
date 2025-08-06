@@ -19,13 +19,11 @@ public class CliqueController {
     @Autowired
     private ICliqueService cliqueService;
 
-    /* -------- GET: todos -------- */
     @GetMapping
     public List<CliqueDTO> getAllCliques() {
         return cliqueService.getCliques();
     }
 
-    /* -------- GET: por ID ------- */
     @GetMapping("/{id}")
     public ResponseEntity<CliqueDTO> getClique(@PathVariable Long id) {
         return cliqueService.getCliqueDTO(id)
@@ -33,7 +31,6 @@ public class CliqueController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    /* -------- POST: crear ------- */
     @PostMapping
     public ResponseEntity<CliqueDTO> createClique(@Valid @RequestBody CliqueDTO dto) {
         Clique created = cliqueService.addClique(dto);
@@ -42,7 +39,6 @@ public class CliqueController {
                 .body(cliqueService.toDTO(created));
     }
 
-    /* -------- DELETE: eliminar -- */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteClique(@PathVariable Long id) {
         cliqueService.deleteClique(id);
